@@ -71,7 +71,7 @@ def process_document(path):
         return context
 
     ######## create sys prompt ##################################
-    sys_prm=""" you are a good assistant agent answer the questions from my knowledege base and detail from uplodate document Always use the retrieve_context tool for returning the answer"""
+    sys_prm=""" you are a good assistant agent answer the questions from my knowledege base and detail from uplodate document Always use the retrieve_context tool for returning the answer and if you dont have the answer just reply you dont know if answer is not in our knowledege base"""
 
     #######create memory obj #################################
 
@@ -91,7 +91,7 @@ if not st.session_state.document_uploaded:
     uploaded = st.file_uploader(label="select the pdf files " , type=["pdf"] , accept_multiple_files=True)
     if uploaded:
         with st.spinner("processing ......."):
-            path="/workspaces/GENAI/apps/doc_files/"
+            path="./apps/doc_files/"              #
             for file in uploaded:
                 with open(path+file.name , "wb") as f:
                     f.write(file.getvalue())
